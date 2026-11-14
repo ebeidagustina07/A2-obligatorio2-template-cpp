@@ -30,17 +30,31 @@ int main()
         res[i] = -1;
 
     int posI = 0;
-    int posF = tam;
+    int posF = tam-1;
 
-    for (int i = 1000; i <= 0; i--) {
+    for (int i = 1000; i >= 0; i--) {
         if (cantPorValor[i] > 0) {
             int veces = cantPorValor[i]/2;
-            for (int i = 1; i <= veces; i++) {
+            if (res[tam/2] == -1 && cantPorValor[i]%2 != 0) {
+                res[tam/2] = i;
+            }
+            for (int j = 1; j <= veces; j++) {
                 res[posI] = res[posF] = i;
                 posI++;
                 posF--;
             }
         }  
     }
-    
+
+    bool imprimi = false;
+    for (int i = 0; i < tam; i++) {
+        if (res[i] != -1) {
+            if (imprimi) cout << " ";
+            cout << res[i];
+            imprimi = true;
+        }
+    }
+
+    delete[] cantPorValor;
+    delete[] res;
 }

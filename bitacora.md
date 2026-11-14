@@ -17,5 +17,11 @@
 - Decidimos recorrer el array cantPorValor desde 1000 hasta 0 para que los números mayores queden en los extremos. Como recorremos de mayor a menor, el primer número que sobra va al centro y no hace falta comparar con los siguientes.
 - Para la salida usamos un array llamado res de largo N (N+1 si N es par, para que siempre haya un medio) inicializado en -1 y salteamos los -1 al imprimir. El array res se inicializa en -1 y no en 0, porque 0 es una placa válida.
 - Al momento de pensar como imprimir el resultado para que quede un espacio entre cada número, vimos que si imprimíamos "número + espacio" deja un espacio al final. Primero pensamos no poner espacio en la última posición del array, pero falla si esa posición es -1. La solución a la que llegamos fue usar un booleano que indica si ya se imprimió algún número y poner el espacio antes de cada número salvo el primero.
-- La idea de como resolver el ejercicio 6 la completamos este día, pero al momento de implementarla llegamos hasta definir el array res y los valores iniciales de posI y posF.
+- La idea de como resolver el ejercicio 6 la completamos este día, pero al momento de implementarla llegamos hasta definir el armado de los pares desde las dos puntas del array de salida.
 - Uso de IA: usamos Claude para revisar nuestra idea del ejercicio 6. Nos marcó casos que fallaban con los ejemplos de la letra (cantidades impares mayores a 1, espacio final), y las correcciones las pensamos nosotras. La idea del booleano para los espacios nos lo explicó la IA y lo implementamos nosotras.
+
+## 2026-11-14 — En conjunto
+- Completamos la bitácora del 13/11 con lo que habíamos hecho ese día y retomamos la implementación del ejercicio 6.
+- Implementamos el centro, si un número tiene una placa sobrante (cantidad % 2 != 0) y la posición tam/2 todavía vale -1, lo ponemos ahí. Como recorremos de mayor a menor, el primero que sobra es el mayor siempre. Como tam siempre es impar, tam/2 es el medio y ningún par llega a esa posición.
+- Implementamos la impresión con un booleano imprimi. Tuvimos unos problemas con la impresión del espacio, lo arreglamos poniendo el espacio adentro del if que saltea los -1 y antes de cada número salvo el primero. Agregamos los delete[] de los dos arrays.
+- Uso de IA: le mostramos nuestro código a Claude para depurarlo. En la impresión, después de dos intentos que no funcionaban, Claude nos explicó el orden correcto de las instrucciones dentro del if: primero el espacio si ya se imprimió algo, después el número y por último marcar el booleano. 
