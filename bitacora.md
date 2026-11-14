@@ -24,4 +24,7 @@
 - Completamos la bitácora del 13/11 con lo que habíamos hecho ese día y retomamos la implementación del ejercicio 6.
 - Implementamos el centro, si un número tiene una placa sobrante (cantidad % 2 != 0) y la posición tam/2 todavía vale -1, lo ponemos ahí. Como recorremos de mayor a menor, el primero que sobra es el mayor siempre. Como tam siempre es impar, tam/2 es el medio y ningún par llega a esa posición.
 - Implementamos la impresión con un booleano imprimi. Tuvimos unos problemas con la impresión del espacio, lo arreglamos poniendo el espacio adentro del if que saltea los -1 y antes de cada número salvo el primero. Agregamos los delete[] de los dos arrays.
-- Uso de IA: le mostramos nuestro código a Claude para depurarlo. En la impresión, después de dos intentos que no funcionaban, Claude nos explicó el orden correcto de las instrucciones dentro del if: primero el espacio si ya se imprimió algo, después el número y por último marcar el booleano. 
+- Uso de IA: le mostramos nuestro código a Claude para depurarlo. En la impresión, después de dos intentos que no funcionaban, Claude nos explicó el orden correcto de las instrucciones dentro del if: primero el espacio si ya se imprimió algo, después el número y por último marcar el booleano.
+
+- Leímos el ejercicio 7. Empezamos a pensar como solucionarlo e identificamos que era un problema el cual se podía resolver con un merge sort, sobre el cual también habíamos hablado en clase.
+- Arrancamos con la implemetnación inicial del merge sort, basándonos en la presentación de DAC vista en clase, para luego analizar cuales eran los cambios necesarios que debíamos hacer para llegar a la solución del ejercicio.
