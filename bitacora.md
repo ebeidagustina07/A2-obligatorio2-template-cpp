@@ -1,13 +1,6 @@
 # Bitácora — Obligatorio 2
 
-**Integrantes:** Nombre Apellido (Nº estudiante), Nombre Apellido (Nº estudiante)
-
-> **Instrucciones** (borrar esta sección antes de entregar): agregar una entrada por
-> cada día trabajado, indicando la fecha y quién trabajó (un integrante o "En conjunto").
-> Registrar el proceso real: ideas exploradas, decisiones y su justificación, partes de
-> implementaciones, bugs encontrados y cómo se corrigieron, resultados de pruebas y dudas
-> abiertas. Si se usó IA ese día, indicar herramienta, consulta y qué se hizo con la
-> respuesta. Una bitácora escrita íntegramente el día de la entrega implica pérdida de puntos.
+**Integrantes:** Sofía Quílez (289192), Agustina Ebeid (327531)
 
 ## 2026-11-13 — En conjunto
 - Leímos las indicaciones que mandó el docente sobre la entrega y le envíamos la invitación al docente como colaborador del repositorio.
@@ -33,3 +26,8 @@
 (a < b) y perdía pares.
 - Para poder liberar la memmoria de los arrays izq y der, guardamos el resultado del merge en una variable, hacemos delete[] de izq y der, y recién después devolvemos. En main guardamos el array final para poder liberarlo.
 - Uso de IA: lo usamos luego de ver la clase grabada para explicarle nuestra idea de como implementar la solucion adaptando el merge, nos guió en como razonar la idea de que el indice que recorre el array der no es necesario que retroceda ya que como izq esta ordenado de menor a mayor, si un elemento de izq cumplía la condicion con un elemento de der, entonces todos los siguientes de izq (que son mayores) también la cumplirían. Además, como der también está ordenado, cuando un elemento de der deja de cumplir la condición los siguientes tampoco la cumplen, y por eso se puede parar ahí. También nos explicó que debiamos liberar la memoria de der e izq y para eso debiamos guardar el array que devolvía ordenar en una variable para luego poder hacer delete [] a der y a izq.
+
+## 2026-11-17 — En conjunto
+- Leímos el ejercicio 8. Lo identificamos como una mochila 0/1, pero con restricciones extra. Además del peso máximo W hay un máximo de productos por cada una de las cuatro categorías. Al principio pensamos que era una mochila de 3 dimensiones.
+- Viendo la complejidad pedida, O(N·W·L0·L1·L2·L3), concluimos que la tabla tiene 6 dimensiones: producto i, peso disponible w y un contador por categoría con cuántos productos se pueden llevar todavía. Un solo contador para todas las categorías no alcanza, porque no distingue de qué categoría se llevó cada producto.
+- Uso de IA: usamos Claude para entender cómo pasar de la mochila de 2 dimensiones vista en clase a una con restricciones por categoría. Nos guió con preguntas, primero con un solo contador y después con cuatro, y la recurrencia, las condiciones y el caso base los fuimos respondiendo nosotras. También discutimos cómo crear una tabla de 6 dimensiones en C++, nos explicó las opciones que teníamos para crear la tabla y las ventajas y desventajas de cada una. Como nunca creamos una tabla de esta dimensión decidimos consultar al docente antes de elegir. 
