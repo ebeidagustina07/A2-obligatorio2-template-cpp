@@ -52,30 +52,59 @@ void clonarSolucion(long long* nueva, long long* mejorSolucion, int cantSum){
     }
 }
 
-void backtracking(char* orden, int posLetraActual, int cantLetras, string* acertijo, int cantSum, int* valorLetra, bool* usados, bool* noPuedeSerCero, long long* mejorSolucion, bool& haySolucion){
-    if (esSolucion(posLetraActual, cantLetras)){
-        long long nueva[6];
-        long long suma = 0;
-        for (int p = 0; p <= cantSum; p++){
-            nueva[p] = 0;
-            for (int j = 0; j < acertijo[p].length(); j++){
-                int valor = valorLetra[acertijo[p][j] - 'A'];
-                nueva[p] = nueva[p] * 10 + valor;
+bool puedoPodar(string* acertijo, int cantSum, int* valorLetra){
+    int acarreo = 0;
+    for (int c = 0; c < acertijo[cantSum].length(); c++){
+        int suma = acarreo;
+        for (int s = 0; s < cantSum; s++){
+            if (acertijo[s].length() > c){
+                int pos = acertijo[s].length() - 1 - c;
+                int valor = valorLetra[acertijo[s][pos] - 'A'];
+                if (valor == -1){
+                    return false;
+                }
+                suma += valor;   
             }
-            if (p < cantSum) suma += nueva[p];
         }
-        if (suma == nueva[cantSum] && esMejorSolucion(nueva, mejorSolucion, haySolucion, cantSum)){
-            clonarSolucion(nueva, mejorSolucion, cantSum);
-            haySolucion = true;
+        int posRes = acertijo[cantSum].length() - 1 - c;
+        int valorRes = valorLetra[acertijo[cantSum][posRes] - 'A'];
+        if (valorRes == -1){
+            return false;
         }
+        if (suma % 10 != valorRes){
+            return true;
+        }
+        acarreo = suma / 10;
     }
-    else {
-        char letra = orden[posLetraActual];
-        for (int d = 0; d <= 9; d++){
-            if (puedoAplicarMovimiento(letra, d, usados, noPuedeSerCero)){
-                aplicarMovimiento(letra, d, valorLetra, usados);
-                backtracking(orden, posLetraActual + 1, cantLetras, acertijo, cantSum, valorLetra, usados, noPuedeSerCero, mejorSolucion, haySolucion);
-                deshacerMovimiento(letra, d, valorLetra, usados);
+    return false;
+}
+
+void backtracking(char* orden, int posLetraActual, int cantLetras, string* acertijo, int cantSum, int* valorLetra, bool* usados, bool* noPuedeSerCero, long long* mejorSolucion, bool& haySolucion){
+    if (!puedoPodar(acertijo, cantSum, valorLetra)){
+        if (esSolucion(posLetraActual, cantLetras)){
+            long long nueva[6];
+            long long suma = 0;
+            for (int p = 0; p <= cantSum; p++){
+                nueva[p] = 0;
+                for (int j = 0; j < acertijo[p].length(); j++){
+                    int valor = valorLetra[acertijo[p][j] - 'A'];
+                    nueva[p] = nueva[p] * 10 + valor;
+                }
+                if (p < cantSum) suma += nueva[p];
+            }
+            if (suma == nueva[cantSum] && esMejorSolucion(nueva, mejorSolucion, haySolucion, cantSum)){
+                clonarSolucion(nueva, mejorSolucion, cantSum);
+                haySolucion = true;
+            }
+        }
+        else {
+            char letra = orden[posLetraActual];
+            for (int d = 0; d <= 9; d++){
+                if (puedoAplicarMovimiento(letra, d, usados, noPuedeSerCero)){
+                    aplicarMovimiento(letra, d, valorLetra, usados);
+                    backtracking(orden, posLetraActual + 1, cantLetras, acertijo, cantSum, valorLetra, usados, noPuedeSerCero, mejorSolucion, haySolucion);
+                    deshacerMovimiento(letra, d, valorLetra, usados);
+                }
             }
         }
     }
