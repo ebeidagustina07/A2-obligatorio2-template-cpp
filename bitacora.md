@@ -48,3 +48,17 @@
 - Como los likes nunca son negativos y 0 likes es un resultado válido, no podíamos usar 0 para marcar los estados sin calcular. Pensamos en hacer una tabla de bool aparte o una sola de int, y decidimos marcar con -1 los estados todavía no calculados en la memoización.
 - Decidimos declarar como variables globales la cantidad de rondas, los arrays de goles y likes, y la tabla de memoización, para poder usarlas en la función recursiva maxLikes sin pasarlas como parámetros, e inicializarlas en main después de leer la entrada.
 - Uso de IA: usamos Claude para revisar nuestra primera idea, y nos marcó con el ejemplo 4 por qué no alcanzaba con mirar el gol de la ronda. Nos guió con preguntas para definir el estado y los pasos de la función recursiva. Claude también nos explicó que un bool podía usarse como índice de una tabla de int y no hacía falta realizar cambios a nuestro código.
+
+## 2026-11-25 — En conjunto
+- Escribimos en el archivo de justificación los órdenes temporales y espaciales de los
+ejercicios 6 a 9, explicando en cada uno la estrategia que pide la letra: greedy en el 6,
+dividir y conquistar con merge sort en el 7, programación dinámica con tabulación (una
+mochila 0/1 con restricciones por categoría) en el 8 y programación dinámica con
+memoización en el 9. También justificamos por qué alcanzan los tipos de datos (long long
+para el contador del 7 e int para la satisfacción y los likes del 8 y el 9). 
+- Corrimos las pruebas del repo de la letra con un loop que compara nuestra salida con la
+esperada usando diff. En el 6 fallaban todas porque la salida no terminaba con salto de
+línea, agregamos `cout << endl;`, pero seguían fallando porque estábamos ejecutando el
+programa viejo, compilado antes del cambio. Al recompilar pasaron todas. En el resto de
+los ejercicios las pruebas pasaron sin problemas.
+- Uso de IA: Claude nos ayudó a estructurar las justificaciones, a armar el script de prueba, a explicarnos cómo funciona y a encontrar el problema del salto de línea.

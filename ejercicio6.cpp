@@ -54,6 +54,7 @@ int main()
             imprimi = true;
         }
     }
+    cout << endl;   
 
     delete[] cantPorValor;
     delete[] res;
